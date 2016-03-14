@@ -21,8 +21,8 @@ Where each of these parts are the following:
 * **name**: The main name of the resource being referenced. (Note that in the standard URI format, this part is normally referred to as the _path_; and in file based internal URI schemes, the URI name is indeed a file path).
 * **fragment**: This is an optional identifier suffix appearing after the URI name. It's interpretation is heavily dependent on the URI scheme in scope, and many scheme's don't make use of fragment identifiers.
 * _parameters_: An optional list of URI parameters. Each parameter is composed of a name/value pair, and separated from the preceding URI portion using a + symbol. There are two types of parameter mappings:
-** _simple_: These take the form of _name=value_ (i.e the 'equal' symbol is used as the name/value separator). In this case, the parameter value is interpreted as the literal value.
-** _uri_: These take the form of _name@value_ (i.e. the 'at' symbol is used as the pair separator). In this case, the parameter value is interpreted as a URI which should be dereferenced to yield the actual parameter value.
+  * _simple_: These take the form of _name=value_ (i.e the 'equal' symbol is used as the name/value separator). In this case, the parameter value is interpreted as the literal value.
+  * _uri_: These take the form of _name@value_ (i.e. the 'at' symbol is used as the pair separator). In this case, the parameter value is interpreted as a URI which should be dereferenced to yield the actual parameter value.
 
 ### Nesting
 If a compound URI contains parameter values which themselves are URIs with parameters, then it can become ambiguous about where a nested URI parameter list ends and the surrounding URI parameter list continues. For example, in the following URI...
