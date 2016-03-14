@@ -1,4 +1,9 @@
-This page gives a brief overview of the concepts used in PTRN.
+This page gives a brief overview of the general aims of the PTRN framework, and of the concepts it uses.
+
+# Aims
+Basically, PTRN is a system for building a running software system from a file-based configuration. In the case of mobile apps, PTRN allows some or all of the components that make up an app to be instantiated and configured from a configuration file. However, an app's configuration can also be resolved dynamically at runtime from app content, making PTRN a particularly effective tool for describing content based apps.
+
+More generally, PTRN aims to be a system for capturing and reusing software patterns. It attempts to do this by allowing commonly used object configurations (and here, configuration is used to refer to both a system's stored settings, and the runtime arrangement of instantiated objects which make up the running system) to be described and parameterized within a PTRN configuration. Configuration parameterization allows a basic configuration template to be reused in different contexts with different values to produce variations in core behaviour.
 
 # Inversion of Control (IoC)
 PTRN is an _inversion of control_ framework. This means that the components of a system based on PTRN, rather than being each responsible themselves for loading their runtime configuration, are instantiated and configured by the framework. Components are configured using _dependency injection_, which means that the framework uses the reflection features of the runtime to set configuration values via component object properties, and allows the framework to link-up co-dependent components of the system.
