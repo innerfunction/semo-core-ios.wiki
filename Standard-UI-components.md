@@ -4,11 +4,21 @@ Pttn provides a minimal standard UI view component which provides general view f
 ## Layouts
 The basic view component can be configured to load and display a nib file by setting its `layoutName` property to the name of the nib file.
 
-_TODO: Configuring views within the layout; emphasise using layouts as view containers for components_
+_TODO: Configuring views within the layout; emphasize using layouts as view containers for components_
 
 ## View behaviours
+A view's basic operation can be extended or modified by attaching additional view behaviours through the view component's configuration.
+
+A view behaviour is an object which conforms to the `IFViewBehaviour` protocol. Currently, this protocol allows a behaviour to do something when a view is opened, or to respond to a message sent to a view (before the view's default message handler kicks in).
+
+A behaviour is attached to a view using the view's `behaviour` property; alternatively, multiple behaviours can be attached by specifying the list of behaviours using the view's `behaviours` property.
 
 ## Messages
+Different view component types can respond to messages sent to them. (Messages sent to UI components are often called _actions_, as they often cause something to happen in the UI; e.g. an _open_ message will cause the app to navigate to a new view).
+
+The standard view component responds to the following messages:
+* _toast_: Display an Android style popup message. The message should have a `message` parameter specifying the text of the message to be displayed.
+* _show-image_: Display an image in a modal popup within the current view. The message should have an `image` parameter with the image to be displayed.
 
 # WebView
 The `WebView` component is used to display HTML files and other web content. The following are the main configuration properties it provides:
