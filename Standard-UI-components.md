@@ -11,7 +11,18 @@ _TODO: Configuring views within the layout; emphasise using layouts as view cont
 ## Messages
 
 # WebView
-The `WebView` component is used to display HTML files and other web content.
+The `WebView` component is used to display HTML files and other web content. The following are the main configuration properties it provides:
+* `content`: The content to be displayed; typically specified as an HTML string, or a reference to an HTML file.
+* `useHTMLTitle`: If _true_ then the view's title is taken from the HTML document being displayed by the view.
+* `loadingImage`: When a web view is first displayed, there can be a short delay whilst the web view initializes, and this can result in a blank screen being displayed for that duration. This property allows an image to be specified which is displayed whilst this initialization is taking place. The image is hidden as soon as the web view's content has loaded.
+
+## Messages
+Web views respond to a `load` message by loading new content into the view. The message should have a `content` parameter with the new content to be loaded.
+
+## URL loading behaviour
+A web view's URL loading behaviour is configurable, but by default links to external web content (e.g. HTTP based links to websites) are dispatched to the platform to be opened in the device's browser. This default behaviour can be modified so that all URLs are loaded within the web view; or so that only a set of defined URLs are opened in the view, with the rest dispatched to the platform.
+
+Links within the web view content can also be specified using internal URIs. These links are then posted as Pttn messages, and can be used to implement links to other internal content. The app will load the content into a new view component and then navigate to that new view.
 
 # TableView
 The `TableView` component can display tabulated data.
@@ -35,10 +46,65 @@ A slide view is configured with two main properties, each of which is also a vie
 * `mainView`: This it the view which is normally visible.
 * `slideView`: The view which is revealed by the swipe gesture.
 
+## Messages
+Slide views respond to the following action messages:
+* `open`: Display a new view in the slide view's main view area. The message must have a `view` parameter specifying the view to open.
+* `open-in-slide`: Same as the `open` message, except that it displays the new view in the slide view area.
+* `show-slide`: Make the slide view area visible.
+* `hide-slide`: Hide the slide view area.
+* `toggle-slide`: Toggle the visibility of the slide view area, i.e. if it is hidden then make it visible, and vice versa.
+
+In addition, the slide view can route messages to its different view areas when the message has `#main` or `#slide` fragment identifiers.
+
 # NavigationView
+A navigation view supports the sequential display of views as the user navigates through the UI, with back functionality for returning to previously visited views. On iOS it is implemented as an extension of the _UINavigationController_ class.
+
+A navigation view is configured with an initial `rootView` property.
+
+## Messages
+Navigation views respond to the following action messages:
+* `open`: Navigate to a new view. The message must have a `view` parameter specifying the view to be opened.
+* `back`: Navigate back to the previously visible view.
+* `home`: Navigate back to the root view.
 
 # UI configuration proxies
+Pttn provides a number of configuration proxies for UI components, in order to provide a standard configuration interface for those components. These proxies are:
+
 ## Text styles
+Allows text presentation to be controlled using the following properties:
+* `fontName`
+* `fontSize`
+* `textColor`
+* `backgroundColor`
+* `textAlign`: Values are _left_, _center_, _right_.
+* `bold`: A boolean; if _true_ then the text is displayed in bold.
+* `italic`: A boolean.
+
+Note that colours are specified as HTML-style hex values, e.g. `#RRGGBB`.
+
 ## Label proxy
+Allows a text label to be configured using the following properties:
+* `text`: The text the label should display.
+* `style`: Text style options (see previous section).
+
 ## Text field proxy
+Allows a text input field to be configured using the following properties:
+* `text`: The text the field should initially display.
+* `style`: Text style options (see above).
+* `keyboard`: The type of keyboard to display when editing the field. Values are:
+  * `default`
+  * `web`
+  * `number`
+  * `phone`
+  * `email`
+* `autocapitalization`: How the input applies auto-capitalization. Values are:
+  * `none`
+  * `words`
+  * `sentences`
+  * `all`
+
 ## Bar button item proxy
+Used to configure a button that appears in the view's title bar, using the following properties:
+* `title`: The text to display in the button.
+* `image`: An image to display in the button.
+* `action`: The action the button should post when tapped.
