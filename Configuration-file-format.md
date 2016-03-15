@@ -59,3 +59,27 @@ Property values prefixed with `?` are interpreted as a string template. The temp
 Template placeholder values are taken from the configuration parameters, described in the next section. This means that the property values `"?{parameter}"` and `"$parameter"` are equivalent.
 
 # Configuration parameters
+A powerful feature of Pttn configurations is the ability to parameterize a configuration; that is, the ability to define configuration values using parameters that are provided by another configuration. The purpose of this feature is to allow commonly used configuration patterns to be easily captured and reused by varying the parameter values in specific use cases.
+
+A parameterized configuration value is defined by mapping a configuration property to a string with the `$` prefix. So for example, the property configuration `"title": "$ScreenTitle"` resolves to the value of the `$ScreenTitle` parameter when the configuration is loaded. Note that parameters can be mapped to any possible configuration value, and are not confined to simple or string values. This means that it is possible to insert whole object sub-graphs as property values using parameters. Property values can be inserted at any point in a configuration, and are not confined to top-level property values.
+
+Configuration parameters are provided by child configurations which use the `*extends` reserve name to extend the parameterized configuration. The parameter values are specified in the child configuration by using parameter names with a `$` prefix. When the extend operation is applied to the pair of configurations, andy top-level property names in the child configuration with the `$` prefix are removed from the child configuration and are used to populate any property values mapped to the same property name in the parent configuration.
+
+This can be more clearly understood from the following example.
+
+A parameterized configuration is defined for a standard webview:
+```json
+    "StandardWebView": {
+      "*type":    "WebView",
+      "title":    "$Title",
+      "content":  "$Content"
+    }
+```
+This configuration contains two parameters, `$Title` and `$Content`. These parameter values can be provided in a child configuration which extends the _StandardWebView_:
+```json
+    "HelpView": {
+      "*extends":  "#StandardWebView",
+      "$Title":    "Help",
+      "$Content":  "@app:help.html"
+    }
+```
