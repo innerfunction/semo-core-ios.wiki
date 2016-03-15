@@ -5,3 +5,4 @@ Welcome to the Pttn wiki! The following pages give an overview of what Pttn is a
 * [Dependency injection](Dependency-injection): Describes how Pttn uses configurations to build components
 * [Configuration file format](Configuration-file-format): Discusses details of the JSON format used to define component configurations
 * [App container](The-app-container): Describes the container used to house app components
+* [Standard UI components](Standard-UI-components): A brief overview of the app components provided by Pttn.
