@@ -47,7 +47,7 @@ Finally, create another HTML file named `helloworld.html` and add the following 
 The app should build and run. When the app starts, it will display a white screen with a title bar which says _Home_ and a link at the top of the screen which says _Tap here to say hello!_. Tapping the link should cause the app to navigate to a new screen which this time says _Hello World!_. A back button should appear in the title bar; tapping this will cause the app to return to the home screen.
 
 # Discussion
-This version of the _Hello World_ app some more of the features provided by Pttn. In this case, these are:
+This version of the _Hello World_ app demonstrates some more features provided by Pttn; these are:
 * The use of _parameterized configurations_;
 * The use of _compound internal URIs_ to both reference values and resources;
 * The use of the _make_ and _new_ internal URI schemes to build components;
