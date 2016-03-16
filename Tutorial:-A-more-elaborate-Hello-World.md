@@ -56,7 +56,14 @@ This version of the _Hello World_ app demonstrates some more features provided b
 Each of these is described in a bit more detail below.
 
 ## Parameterized configurations
-These are partial configurations containing parameter values which must be provided for the full configuration to be resolved. The _"HomeView"_ configuration shown above is an example of such a configuration. Its _"rootView"_ property is mapped to a parameter named `$rootView`. The following sections describe how the parameter value is provided to the configuration.
+These are partial configurations containing parameter values which must be provided for the full configuration to be resolved. The _"HomeView"_ configuration shown above is an example of such a configuration:
+```JSON
+    "HomeView": {
+      "*type": "NavView",
+      "rootView": "$rootView"
+    }
+```
+Its _"rootView"_ property is mapped to a parameter named `$rootView`. The following sections describe how the parameter value is provided to the configuration.
 
 ## Internal URIs
 Pttn provides a system of internal URIs which can be used to describe references to values, resources and app components. These URIs are called _internal URIs_ because they are dereferrenced within the Pttn system.
