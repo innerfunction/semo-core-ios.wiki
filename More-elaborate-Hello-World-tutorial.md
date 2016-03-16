@@ -47,8 +47,9 @@ The app should build and run. When the app starts, it will display a white scree
 # Discussion
 This version of the _Hello World_ app introduces a few new features supported by Pttn. Specifically, these are:
 * The use of _parameterized configurations_;
-* The use of _compound URIs_ to both reference values and resources;
-* And the use of the _make_ and _new_ internal URI schemes to build components.
+* The use of _compound internal URIs_ to both reference values and resources;
+* The use of the _make_ and _new_ internal URI schemes to build components;
+* And the ability to use internal URIs as links within HTML content.
 
 Each of these is described in a bit more detail below.
 
