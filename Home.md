@@ -6,3 +6,4 @@ Welcome to the Pttn wiki! The following pages give an overview of what Pttn is a
 * [Configuration file format](Configuration-file-format): Discusses details of the JSON format used to define component configurations
 * [App container](The-app-container): Describes the container used to house app components
 * [Standard UI components](Standard-UI-components): A brief overview of the app components provided by Pttn.
+* [Pre-configured containers](Pre-configured-containers): A description of a software pattern used to build modules based on Pttn.
