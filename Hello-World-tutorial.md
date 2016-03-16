@@ -39,7 +39,7 @@ Create a file name `config.json` and copy the following JSON into it:
   }
 }
 ```
-This configuration will be loaded by the app container when the app starts, and tells the app container to use a web view as the app's root view. The web view will display the HTML specified in its _content_ property.
+This configuration will be loaded by the app container when the app starts, and tells the app container to use a web view as the app's root view. The web view will load and display the HTML specified in its _content_ property.
 
 Make sure that the configuration file is visible in the Xcode file explorer and belongs to the app's build target.
 
