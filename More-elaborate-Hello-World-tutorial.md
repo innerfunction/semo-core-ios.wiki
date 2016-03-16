@@ -24,12 +24,12 @@ Then create a file named `home.html`, add it to the Xcode project and put the fo
   </head>
   <body>
   <p>
-    <a href="new:WebView+content@helloworld.com">Tap here to say hello!</a>
+    <a href="new:WebView+content@helloworld.html">Tap here to say hello!</a>
   </p>
   </body>
 </html>
 ```
-Finally, create another HTML file named `helloworld.com` and add the following to it:
+Finally, create another HTML file named `helloworld.html` and add the following to it:
 ```HTML
 <html>
   <head>
