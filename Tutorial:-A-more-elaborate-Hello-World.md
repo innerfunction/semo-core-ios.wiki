@@ -1,7 +1,7 @@
-This page describes a slightly more complex version of the [Hello World tutorial](Hello-World-tutorial). This version showcases some Pttn features not shown in the first tutorial.
+This page describes a slightly more complex version of the [Hello World tutorial](Tutorial:-Hello-World). This version showcases some Pttn features not shown in the first tutorial.
 
 # 1. Setup the project
-If you followed the original tutorial, then this step can be skipped; otherwise, follow the steps 1-3 in [the original tutorial](Hello-World-tutorial) to create and configure the Xcode project and modify the app delegate to instantiate an app container.
+If you followed the original tutorial, then this step can be skipped; otherwise, follow the steps 1-3 in [the original tutorial](Tutorial:-Hello-World) to create and configure the Xcode project and modify the app delegate to instantiate an app container.
 
 # 2. Configure the app
 If you are reusing the project from the original tutorial then modify the project's `config.json` and replace its contents with the following; otherwise, just create a new file named `config.json`, make sure that it is added to the project, and enter the following JSON:
