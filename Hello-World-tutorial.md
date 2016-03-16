@@ -1,14 +1,14 @@
-What follows is a short 5 minute tutorial showing how to use Pttn to create an app that displays _Hello World_.
+What follows is a short 5 step tutorial showing how to use Pttn to create an app that displays _Hello World!_.
 
-# Create an Xcode project
+# 1. Create an Xcode project
 To create a simple app project:
 * Open Xcode, open the menu `File` > `New` > `Project...`, select `iOS / Application` on the left hand side, and then select `Single View Application`.
-* Give the project a suitable name (e.g. PttnHelloWorld) and save to a suitable location on your filesystem.
+* Give the project a suitable name (e.g. _PttnHelloWorld_) and save to a suitable location on your filesystem.
 
-# Include the Pttn library
+# 2. Include the Pttn library
 _TODO: Presumably via cocoa pods_
 
-# Modify the app delegate
+# 3. Modify the app delegate
 In the _AppDelegate.h_ file, add the following line at the top of the file:
 ```Objective-C
 #import "IFAppContainer.h"
@@ -29,7 +29,7 @@ In the _AppDelegate.m_ file, modify the `application:didFinishLaunchingWithOptio
 }
 ```
 
-# Create the app configuration
+# 4. Create the app configuration
 Create a file name `config.json` and copy the following JSON into it:
 ```JSON
 {
@@ -43,6 +43,6 @@ This configuration will be loaded by the app container when the app starts, and 
 
 Make sure that the configuration file is visible in the Xcode file explorer and belongs to the app's build target.
 
-# Build and run the app
+# 5. Build and run the app
 Build and run the app in the normal way. The app should compile and run, and display _Hello World!_.
 
